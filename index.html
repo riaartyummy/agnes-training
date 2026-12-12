@@ -6,157 +6,240 @@
   <title>學員訓練方向與自主運動對焦問卷</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border: #cbd5e1;
+      --bg-paper: #f3ebd9;
+      --card-cream: #fcf8ef;
+      --retro-red: #b83a2d;
+      --retro-red-dark: #8f291e;
+      --retro-mustard: #d99b26;
+      --retro-teal: #2b5b5e;
+      --ink-dark: #26221e;
+      --ink-muted: #5c5349;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 24px 16px;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(38, 34, 30, 0.08) 1px, transparent 0);
+      background-size: 16px 16px;
+      color: var(--ink-dark);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      line-height: 1.65;
+      padding: 28px 16px;
     }
 
-    .container {
+    .poster-card {
       max-width: 680px;
       margin: 0 auto;
-      background: var(--card-bg);
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-      padding: 32px 28px;
-      border-top: 6px solid var(--primary);
+      background-color: var(--card-cream);
+      border: 3px solid var(--ink-dark);
+      border-radius: 8px;
+      box-shadow: 8px 8px 0px var(--ink-dark);
+      padding: 28px 26px 34px;
+      position: relative;
+    }
+
+    .top-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--ink-dark);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--retro-teal);
+      text-transform: uppercase;
+    }
+
+    .header-box {
+      text-align: center;
+      border-bottom: 4px double var(--ink-dark);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .subtitle-pill {
+      display: inline-block;
+      background-color: var(--retro-mustard);
+      color: var(--ink-dark);
+      border: 2px solid var(--ink-dark);
+      padding: 2px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      box-shadow: 2px 2px 0px var(--ink-dark);
     }
 
     h1 {
-      font-size: 1.5rem;
-      color: var(--text-main);
-      margin-bottom: 12px;
-      font-weight: 700;
+      font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+      font-size: 1.65rem;
+      color: var(--retro-red);
+      letter-spacing: 0.5px;
+      line-height: 1.35;
+      text-shadow: 1px 1px 0px rgba(38, 34, 30, 0.15);
     }
 
-    .intro {
-      background-color: #eff6ff;
-      border-left: 4px solid var(--primary);
-      padding: 14px 16px;
-      border-radius: 0 8px 8px 0;
+    .intro-box {
+      background-color: #f4ead5;
+      border: 2px dashed var(--retro-teal);
+      border-radius: 6px;
+      padding: 15px 18px;
       font-size: 0.95rem;
-      color: #334155;
+      color: var(--ink-dark);
       margin-bottom: 28px;
     }
 
+    .intro-box strong {
+      color: var(--retro-red);
+    }
+
     .form-group {
-      margin-bottom: 24px;
+      margin-bottom: 26px;
+    }
+
+    .q-badge {
+      display: inline-block;
+      background-color: var(--retro-teal);
+      color: #fcf8ef;
+      font-family: "Courier New", Courier, "Noto Sans TC", monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border: 1.5px solid var(--ink-dark);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
     }
 
     label {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink-dark);
       margin-bottom: 8px;
-      font-size: 1rem;
-      color: var(--text-main);
-    }
-
-    .tag {
-      display: inline-block;
-      background: #e2e8f0;
-      color: #475569;
-      font-size: 0.78rem;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-bottom: 6px;
-      font-weight: 600;
     }
 
     .hint {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
       margin-bottom: 8px;
+      font-style: italic;
     }
 
     input[type="text"],
     textarea {
       width: 100%;
       padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      color: var(--text-main);
-      transition: border-color 0.2s, box-shadow 0.2s;
-      background-color: #ffffff;
+      background-color: #fffdf9;
+      border: 2px solid var(--ink-dark);
+      border-radius: 6px;
+      font-size: 0.96rem;
+      color: var(--ink-dark);
+      box-shadow: inset 2px 2px 0px rgba(38, 34, 30, 0.08);
+      transition: all 0.15s ease;
     }
 
     input[type="text"]:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      background-color: #ffffff;
+      border-color: var(--retro-red);
+      box-shadow: 3px 3px 0px var(--retro-mustard);
     }
 
     textarea {
-      min-height: 100px;
+      min-height: 105px;
       resize: vertical;
+    }
+
+    .divider {
+      height: 12px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--retro-red),
+        var(--retro-red) 8px,
+        var(--card-cream) 8px,
+        var(--card-cream) 16px,
+        var(--retro-teal) 16px,
+        var(--retro-teal) 24px,
+        var(--card-cream) 24px,
+        var(--card-cream) 32px
+      );
+      border-top: 2px solid var(--ink-dark);
+      border-bottom: 2px solid var(--ink-dark);
+      margin: 28px 0 24px;
     }
 
     button[type="submit"] {
       width: 100%;
-      background-color: var(--primary);
-      color: #ffffff;
-      border: none;
-      padding: 14px 20px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      border-radius: 10px;
+      background-color: var(--retro-red);
+      color: #fcf8ef;
+      border: 3px solid var(--ink-dark);
+      border-radius: 8px;
+      padding: 15px 20px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
       cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
-      margin-top: 8px;
+      box-shadow: 5px 5px 0px var(--ink-dark);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
     }
 
     button[type="submit"]:hover {
-      background-color: var(--primary-hover);
+      background-color: var(--retro-red-dark);
     }
 
     button[type="submit"]:active {
-      transform: scale(0.99);
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px var(--ink-dark);
     }
 
     .footer-note {
       text-align: center;
+      font-family: "Courier New", Courier, "Noto Sans TC", monospace;
       font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 20px;
+      color: var(--ink-muted);
+      margin-top: 22px;
+      font-weight: 700;
     }
 
     @media (max-width: 480px) {
-      .container {
-        padding: 24px 18px;
+      .poster-card {
+        padding: 22px 18px 28px;
+        box-shadow: 5px 5px 0px var(--ink-dark);
       }
       h1 {
-        font-size: 1.3rem;
+        font-size: 1.4rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <h1>學員訓練方向與自主運動對焦問卷</h1>
-    <div class="intro">
+  <div class="poster-card">
+    <div class="top-banner">
+      <span>EST. 2026 • PERSONAL TRAINING</span>
+      <span>NO. 01</span>
+    </div>
+
+    <div class="header-box">
+      <div class="subtitle-pill">COACH ALIGNMENT SURVEY</div>
+      <h1>學員訓練方向與自主運動對焦問卷</h1>
+    </div>
+
+    <div class="intro-box">
       教練你好！因為我接下來的訓練目標想調整成<strong>「學會根據當天身體狀況，安全地獨立自主運動」</strong>，為了讓我們的上課節奏與溝通更對齊，整理了 5 個小問題想聽聽你的教學想法，再麻煩抽空簡單回覆，謝謝你！
     </div>
 
-    <form action="https://formsubmit.co/riaart.yummy@gmail.com" method="POST">
+    <form action="https://formsubmit.co" method="POST">
       
       <input type="hidden" name="_subject" value="【重訓教練評估問卷】收到新的教練回覆！">
       <input type="hidden" name="_template" value="table">
@@ -168,40 +251,42 @@
       </div>
 
       <div class="form-group">
-        <span class="tag">問題 1｜課前狀態確認</span>
+        <span class="q-badge">QUESTION 01 ｜ 課前狀態確認</span>
         <label for="q1">因為我的身體狀況（疲勞度、關節緊繃感）比較不穩定，如果上課前我還沒主動說，你通常會如何確認我當天的身體狀態？ *</label>
         <textarea id="q1" name="1_課前狀態確認" placeholder="請輸入您的教學做法..." required></textarea>
       </div>
 
       <div class="form-group">
-        <span class="tag">問題 2｜臨時降階與替代方案</span>
+        <span class="q-badge">QUESTION 02 ｜ 臨時降階與替代方案</span>
         <label for="q2">假設今天原本排定要練腿，但我當天睡不好或膝蓋／下背微緊，你會怎麼幫我調整當天的課表？ *</label>
         <p class="hint">例如：會換成哪類器材，或調整哪些訓練參數？</p>
         <textarea id="q2" name="2_臨時降階與替代方案" placeholder="請輸入您的調整方式..." required></textarea>
       </div>
 
       <div class="form-group">
-        <span class="tag">問題 3｜排課邏輯教學</span>
+        <span class="q-badge">QUESTION 03 ｜ 排課邏輯教學</span>
         <label for="q3">我目前還不知道怎麼自己安排訓練，在未來的課程中，你會如何教我「自己決定今天該練什麼動作、幾組幾下」？ *</label>
         <textarea id="q3" name="3_排課邏輯教學" placeholder="請輸入您的引導方式..." required></textarea>
       </div>
 
       <div class="form-group">
-        <span class="tag">問題 4｜自我覺察與修正</span>
+        <span class="q-badge">QUESTION 04 ｜ 自我覺察與修正</span>
         <label for="q4">因為我未來想自己練，上課時如果我抓不到發力感或動作卡住，你會用什麼方式引導我自己發現問題（而不只是幫我數次數或扶槓）？ *</label>
         <textarea id="q4" name="4_自我覺察與修正" placeholder="請輸入您的教學技巧..." required></textarea>
       </div>
 
       <div class="form-group">
-        <span class="tag">問題 5｜三個月階段目標</span>
+        <span class="q-badge">QUESTION 05 ｜ 三個月階段目標</span>
         <label for="q5">以我目前有一年基礎、但身體狀態較浮動的狀況，你認為未來 10～12 堂課，我們最優先要建立的「獨立訓練能力」是哪一項？ *</label>
         <textarea id="q5" name="5_三個月階段目標" placeholder="請輸入您的建議與規劃..." required></textarea>
       </div>
 
-      <button type="submit">送出問卷回覆</button>
+      <div class="divider"></div>
+
+      <button type="submit">★ 送出問卷回覆 ★</button>
     </form>
 
-    <p class="footer-note">感謝您的寶貴時間與專業建議！</p>
+    <p class="footer-note">THANK YOU FOR YOUR TIME & PROFESSIONAL ADVICE</p>
   </div>
 
 </body>
