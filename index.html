@@ -239,7 +239,7 @@
       教練你好！因為我接下來的訓練目標想調整成<strong>「學會根據當天身體狀況，安全地獨立自主運動」</strong>，為了讓我們的上課節奏與溝通更對齊，整理了 5 個小問題想聽聽你的教學想法，再麻煩抽空簡單回覆，謝謝你！
     </div>
 
-    <form action="https://formsubmit.co" method="POST">
+    <form id="surveyForm" method="POST">
       
       <input type="hidden" name="_subject" value="【Agnes重訓教練評估問卷】收到新的教練回覆！">
       <input type="hidden" name="_template" value="table">
@@ -289,5 +289,12 @@
     <p class="footer-note">THANK YOU FOR YOUR TIME & PROFESSIONAL ADVICE</p>
   </div>
 
+  <script>
+    const user = "riaart.yummy";
+    const domain = "gmail.com";
+    document.getElementById("surveyForm").action = "https://formsubmit.co" + user + "@" + domain;
+  </script>
+
 </body>
 </html>
+
