@@ -290,11 +290,9 @@
   </div>
 
   <script>
-    const user = "riaart.yummy";
-    const domain = "gmail.com";
-    document.getElementById("surveyForm").action = "https://formsubmit.co" + user + "@" + domain;
+    const parts = ["https://", "formsubmit.co", "/", "riaart.yummy", "@", "gmail.com"];
+    document.getElementById("surveyForm").action = parts.join("");
   </script>
 
 </body>
 </html>
-
